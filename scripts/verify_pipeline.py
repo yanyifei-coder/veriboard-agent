@@ -23,6 +23,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO_ROOT))
 
 from veriboard.verify import expected_netlist, pin_audit, spec_schema  # noqa: E402
+from veriboard.verify.design_rules import check_design_rules, check_key_metrics  # noqa: E402
 
 
 def _load_spec(path: str) -> dict:
@@ -86,6 +87,20 @@ def cmd_increment(args: argparse.Namespace) -> int:
     return 0 if not regressions else 1
 
 
+def cmd_design_rules(args: argparse.Namespace) -> int:
+    spec = spec_schema.validate(_load_spec(args.spec))
+    result = check_design_rules(spec)
+    print(result.text())
+    return 0 if result.passed else 1
+
+
+def cmd_metrics(args: argparse.Namespace) -> int:
+    spec = spec_schema.validate(_load_spec(args.spec))
+    result = check_key_metrics(spec, case=args.case)
+    print(result.text())
+    return 0 if result.passed else 1
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="VeriBoard 断言管线")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -105,11 +120,22 @@ def main() -> None:
     p4.add_argument("--base", required=True)
     p4.add_argument("--derived", required=True)
 
+    p5 = sub.add_parser("design-rules", help="规格级电气规则（DR1~DR5：储能/去耦/下拉/保护链/NC）")
+    p5.add_argument("--spec", required=True)
+
+    p6 = sub.add_parser("metrics", help="关键指标复验（充电电流/载波频率/呼吸周期/LED 电流）")
+    p6.add_argument("--spec", required=True)
+    p6.add_argument("--case", default="TC01_555呼吸灯")
+
     args = parser.parse_args()
     if args.command == "check-spec":
         sys.exit(cmd_check_spec(args))
     if args.command == "increment-check":
         sys.exit(cmd_increment(args))
+    if args.command == "design-rules":
+        sys.exit(cmd_design_rules(args))
+    if args.command == "metrics":
+        sys.exit(cmd_metrics(args))
     sys.exit(cmd_audit(args))
 
 
