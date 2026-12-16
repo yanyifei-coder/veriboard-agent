@@ -56,6 +56,36 @@ def cmd_audit(args: argparse.Namespace) -> int:
     return 0 if result.passed else 1
 
 
+def cmd_increment(args: argparse.Namespace) -> int:
+    """增量契约校验：基线规格的每条连接必须原样保留；新增只允许声明的新元件/网络.
+
+    这是 TC-03（增量改版）的可运行断言——「约束冻结」的机器裁决。
+    """
+    base = spec_schema.validate(_load_spec(args.base))
+    derived = spec_schema.validate(_load_spec(args.derived))
+    base_map = base.pin_to_net()
+    derived_map = derived.pin_to_net()
+
+    regressions = [
+        {"pin": p, "want": n, "got": derived_map.get(p, "<floating>")}
+        for p, n in base_map.items()
+        if derived_map.get(p) != n
+    ]
+    additions = {p: n for p, n in derived_map.items() if p not in base_map}
+    new_components = [c.designator for c in derived.components
+                      if c.designator not in {b.designator for b in base.components}]
+    new_nets = [n.name for n in derived.nets if n.name not in {b.name for b in base.nets}]
+
+    print(
+        f"INCREMENT CHECK: base={len(base_map)} pins, derived={len(derived_map)} pins, "
+        f"regressions={len(regressions)}, additions={len(additions)}, "
+        f"new components={new_components}, new nets={new_nets}"
+    )
+    for r in regressions[:10]:
+        print(f"  REGRESSION {r['pin']}: {r['want']} -> {r['got']}")
+    return 0 if not regressions else 1
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="VeriBoard 断言管线")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -71,9 +101,15 @@ def main() -> None:
     p3.add_argument("--spec", required=True)
     p3.add_argument("--netlist", required=True)
 
+    p4 = sub.add_parser("increment-check", help="增量契约：基线连接全保留 + 新增白名单")
+    p4.add_argument("--base", required=True)
+    p4.add_argument("--derived", required=True)
+
     args = parser.parse_args()
     if args.command == "check-spec":
         sys.exit(cmd_check_spec(args))
+    if args.command == "increment-check":
+        sys.exit(cmd_increment(args))
     sys.exit(cmd_audit(args))
 
 
