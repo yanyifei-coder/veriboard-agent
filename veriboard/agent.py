@@ -131,3 +131,14 @@ VERIBOARD_SYSTEM_PROMPT = """你是 VeriBoard —— 可验证 AI 硬件设计 A
 3. verify 返回差异明细时，你必须分析根因并给出针对性修复，而不是盲目重试；
 4. 断言未通过（退出码非 0）时，永远不能宣称任务完成。
 """
+
+
+async def call_and_close(agent, request):
+    """便捷封装：调用后关闭 agent（harness 后台线程不退出会挂住进程）."""
+    try:
+        return await agent.call(request)
+    finally:
+        try:
+            await agent.aclose()
+        except Exception:  # noqa: BLE001 - 关闭失败不应掩盖业务结果
+            pass

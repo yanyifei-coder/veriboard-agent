@@ -1,0 +1,4 @@
+B1: building agent
+B2: built, calling model=ark/deepseek-v4.1-flash-1214
+B3: returned
+reply: 'OK'
