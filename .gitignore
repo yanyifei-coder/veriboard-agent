@@ -7,7 +7,18 @@ _tmp/
 # EDA 客户端本地缓存
 .eprj3-tmp/
 
+# 密钥文件绝不入库
+.env
+.env.*
+
+# Agent 运行时产物（日志/检查点）
+workspace/
+
+# 虚拟环境
+.venv/
+
 # 系统文件
 Thumbs.db
 Desktop.ini
-.venv/
+__pycache__/
+*.pyc

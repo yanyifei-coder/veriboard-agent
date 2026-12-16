@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # tools/eda_session.py -> tools -> veriboard -> repo root
 DETECTOR_PS1 = REPO_ROOT / "tools" / "detect-easyeda-cli.ps1"
 
 
