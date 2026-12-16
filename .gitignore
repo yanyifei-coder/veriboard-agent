@@ -1,0 +1,12 @@
+# 工作文件 / 临时产物
+_eda_js/
+_eda_out/
+*.log
+_tmp/
+
+# EDA 客户端本地缓存
+.eprj3-tmp/
+
+# 系统文件
+Thumbs.db
+Desktop.ini
