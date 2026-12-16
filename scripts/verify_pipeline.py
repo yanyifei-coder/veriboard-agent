@@ -1,0 +1,81 @@
+"""VeriBoard 断言管线 CLI（宿主 Agent 调用入口，退出码即裁判）.
+
+用法:
+  python scripts/verify_pipeline.py check-spec  --spec spec.json
+      校验规格（Schema + 结构），通过退出码 0
+  python scripts/verify_pipeline.py audit       --spec spec.json --netlist netlist.txt
+      期望网表（由规格编译）↔ 实际网表 逐引脚审计；通过退出码 0，失败非 0 并打印差异
+  python scripts/verify_pipeline.py baseline    --spec spec.json --netlist golden.txt
+      同 audit（语义：与黄金基线对照）
+
+设计契约：规格（LLM 产出，经 Schema 校验）是唯一事实源；
+期望网表由规格编译而来，audit 判定「画出来的」是否等于「说好的」。
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(REPO_ROOT))
+
+from veriboard.verify import expected_netlist, pin_audit, spec_schema  # noqa: E402
+
+
+def _load_spec(path: str) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def cmd_check_spec(args: argparse.Namespace) -> int:
+    try:
+        spec = spec_schema.validate(_load_spec(args.spec))
+    except spec_schema.SpecError as exc:
+        print(f"SPEC INVALID: {exc}")
+        return 2
+    mapping = spec.pin_to_net()
+    print(
+        f"SPEC OK: {len(spec.components)} 元件 / {len(spec.nets)} 网络 / {len(mapping)} 引脚连接"
+    )
+    return 0
+
+
+def cmd_audit(args: argparse.Namespace) -> int:
+    try:
+        spec = spec_schema.validate(_load_spec(args.spec))
+    except spec_schema.SpecError as exc:
+        print(f"SPEC INVALID: {exc}")
+        return 2
+    expected = expected_netlist.compile_expected_netlist(spec)
+    netlist_text = Path(args.netlist).read_text(encoding="utf-8")
+    actual = pin_audit.parse_protel2_netlist(netlist_text)
+    result = pin_audit.audit(actual, expected)
+    print(result.summary())
+    return 0 if result.passed else 1
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="VeriBoard 断言管线")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p1 = sub.add_parser("check-spec", help="校验设计规格")
+    p1.add_argument("--spec", required=True)
+
+    p2 = sub.add_parser("audit", help="期望网表 vs 实际网表 逐引脚审计")
+    p2.add_argument("--spec", required=True)
+    p2.add_argument("--netlist", required=True)
+
+    p3 = sub.add_parser("baseline", help="同 audit（与黄金基线对照）")
+    p3.add_argument("--spec", required=True)
+    p3.add_argument("--netlist", required=True)
+
+    args = parser.parse_args()
+    if args.command == "check-spec":
+        sys.exit(cmd_check_spec(args))
+    sys.exit(cmd_audit(args))
+
+
+if __name__ == "__main__":
+    main()

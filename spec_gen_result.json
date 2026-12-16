@@ -1,0 +1,484 @@
+{
+ "ok": true,
+ "attempts": [
+  [
+   1,
+   true,
+   ""
+  ]
+ ],
+ "model": "ark/deepseek-v4.1-flash-1214",
+ "components": 29,
+ "nets": 22,
+ "pins": 84,
+ "spec": {
+  "project": {
+   "friendlyName": "555 锂电呼吸灯板（Type-C 充电）",
+   "name": "li-ion-555-breathing-led",
+   "description": "Type-C 输入经 TP4056 给锂电池充电，DW01A+FS8205A 保护电芯，TLC555 无稳态加 RC 调制驱动 4 颗呼吸 LED。"
+  },
+  "board": {
+   "width_mm": 60,
+   "height_mm": 45
+  },
+  "components": [
+   {
+    "designator": "J1",
+    "libName": "KH-TYPE-C-FS.L10-6P",
+    "symbolUuid": "e5e3af61e0564e2f9bb2e6f6d4ea891e",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 150,
+    "y": 600,
+    "note": "Type-C 6P 母座，输入 5V"
+   },
+   {
+    "designator": "R1",
+    "libName": "RC0805FR-075K11L",
+    "symbolUuid": "0de1e6c8ca2e4651a10d4e674a363cd8",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 350,
+    "y": 780,
+    "note": "CC1 5.11k 下拉"
+   },
+   {
+    "designator": "R2",
+    "libName": "RC0805FR-075K11L",
+    "symbolUuid": "0de1e6c8ca2e4651a10d4e674a363cd8",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 350,
+    "y": 620,
+    "note": "CC2 5.11k 下拉"
+   },
+   {
+    "designator": "C1",
+    "libName": "C0805X5R106K160NT",
+    "symbolUuid": "0d726ceef934487584b6182c7a4d60a6",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 350,
+    "y": 420,
+    "note": "VBUS 10uF 输入滤波"
+   },
+   {
+    "designator": "U1",
+    "libName": "TP4056_C382139",
+    "symbolUuid": "614b4aa65162486184b619adbd3d8e53",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 620,
+    "y": 620,
+    "note": "线性锂电充电管理，TEMP/EP 接地"
+   },
+   {
+    "designator": "R3",
+    "libName": "RC0805FR-072K4L",
+    "symbolUuid": "10c251da6a83466e92e3843c42fe1fbe",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 620,
+    "y": 900,
+    "note": "PROG 2.4k，充电电流≈500mA"
+   },
+   {
+    "designator": "R4",
+    "libName": "RC0805FR-071KL",
+    "symbolUuid": "eec94bf122e641b4b6c645e67f5cb84d",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 880,
+    "y": 980,
+    "note": "CHRG# 限流 1k"
+   },
+   {
+    "designator": "LED1",
+    "libName": "LED0805",
+    "symbolUuid": "db6786549b0c470e82b3da969caecb94",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1060,
+    "y": 980,
+    "note": "红色充电指示"
+   },
+   {
+    "designator": "R5",
+    "libName": "RC0805FR-071KL",
+    "symbolUuid": "eec94bf122e641b4b6c645e67f5cb84d",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 880,
+    "y": 800,
+    "note": "STDBY# 限流 1k"
+   },
+   {
+    "designator": "LED2",
+    "libName": "LED0805-G",
+    "symbolUuid": "b8564f60696d40ef8a94801e16f8cba6",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1060,
+    "y": 800,
+    "note": "绿色充满指示"
+   },
+   {
+    "designator": "B1",
+    "libName": "PH2.0-2P",
+    "symbolUuid": "f14833f3db1e44db8df08d95858f5792",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1340,
+    "y": 980,
+    "note": "锂电池座，1=BT+，2=BM"
+   },
+   {
+    "designator": "U2",
+    "libName": "DW01A",
+    "symbolUuid": "e20cbd4523e54979a9e87b2c375852d8",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1340,
+    "y": 780,
+    "note": "锂电保护 IC，4 脚 NC 悬空"
+   },
+   {
+    "designator": "U3",
+    "libName": "FS8205A",
+    "symbolUuid": "596bbfca5879409b85afeb72c4832bc0",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1560,
+    "y": 660,
+    "note": "保护双 NMOS，D1/D2 接地"
+   },
+   {
+    "designator": "C6",
+    "libName": "CL21B104KBCNNNC",
+    "symbolUuid": "c87b1e9db09f46928c872bf5f58a142d",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1580,
+    "y": 850,
+    "note": "555 电源去耦 100nF"
+   },
+   {
+    "designator": "R6",
+    "libName": "RC0805FR-0710KL",
+    "symbolUuid": "bde0031a9d3647d6bf62cf0c9d89e992",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1780,
+    "y": 900,
+    "note": "10k BAT→DISCH"
+   },
+   {
+    "designator": "R7",
+    "libName": "RC0805FR-0747KL",
+    "symbolUuid": "061826d8a6584262992a5673f365e6d6",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 2000,
+    "y": 900,
+    "note": "47k DISCH→TRIG/THRES"
+   },
+   {
+    "designator": "C4",
+    "libName": "C0805X7R103J500NT",
+    "symbolUuid": "e7190468e2724820a4416318a1b7b6eb",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 2000,
+    "y": 700,
+    "note": "10nF 定时电容 OSC→GND"
+   },
+   {
+    "designator": "U4",
+    "libName": "TLC555ID",
+    "symbolUuid": "62e5731315134375834cd6f792e00c52",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1800,
+    "y": 620,
+    "note": "555 无稳态振荡 + 占空比调制"
+   },
+   {
+    "designator": "D1",
+    "libName": "1N4148W",
+    "symbolUuid": "4b819f5baad84ba691f95e19be9d1555",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1580,
+    "y": 400,
+    "note": "调制二极管 OUT→ND1"
+   },
+   {
+    "designator": "R8",
+    "libName": "RC0805FR-07470KL",
+    "symbolUuid": "3b003475a45f40efb95ed49097b37308",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1800,
+    "y": 400,
+    "note": "470k ND1→CONT RC 网络"
+   },
+   {
+    "designator": "C5",
+    "libName": "C0805X5R106K160NT",
+    "symbolUuid": "0d726ceef934487584b6182c7a4d60a6",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 2000,
+    "y": 400,
+    "note": "10uF CONT→GND 呼吸节奏电容"
+   },
+   {
+    "designator": "R9",
+    "libName": "RC0805FR-07470RL",
+    "symbolUuid": "1408921245734e40a068f2638bc47262",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 620,
+    "y": 230,
+    "note": "呼吸灯限流 470R"
+   },
+   {
+    "designator": "LED3",
+    "libName": "LED0805",
+    "symbolUuid": "db6786549b0c470e82b3da969caecb94",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 790,
+    "y": 230,
+    "note": "呼吸输出 LED3"
+   },
+   {
+    "designator": "R10",
+    "libName": "RC0805FR-07470RL",
+    "symbolUuid": "1408921245734e40a068f2638bc47262",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 960,
+    "y": 230,
+    "note": "呼吸灯限流 470R"
+   },
+   {
+    "designator": "LED4",
+    "libName": "LED0805",
+    "symbolUuid": "db6786549b0c470e82b3da969caecb94",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1130,
+    "y": 230,
+    "note": "呼吸输出 LED4"
+   },
+   {
+    "designator": "R11",
+    "libName": "RC0805FR-07470RL",
+    "symbolUuid": "1408921245734e40a068f2638bc47262",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1300,
+    "y": 230,
+    "note": "呼吸灯限流 470R"
+   },
+   {
+    "designator": "LED5",
+    "libName": "LED0805",
+    "symbolUuid": "db6786549b0c470e82b3da969caecb94",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1470,
+    "y": 230,
+    "note": "呼吸输出 LED5"
+   },
+   {
+    "designator": "R12",
+    "libName": "RC0805FR-07470RL",
+    "symbolUuid": "1408921245734e40a068f2638bc47262",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1640,
+    "y": 230,
+    "note": "呼吸灯限流 470R"
+   },
+   {
+    "designator": "LED6",
+    "libName": "LED0805",
+    "symbolUuid": "db6786549b0c470e82b3da969caecb94",
+    "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+    "x": 1810,
+    "y": 230,
+    "note": "呼吸输出 LED6"
+   }
+  ],
+  "nets": [
+   {
+    "name": "VBUS",
+    "members": [
+     "J1-A9",
+     "J1-B9",
+     "C1-1",
+     "U1-4",
+     "U1-8",
+     "LED1-2",
+     "LED2-2"
+    ]
+   },
+   {
+    "name": "GND",
+    "members": [
+     "J1-1",
+     "J1-2",
+     "J1-A12",
+     "J1-B12",
+     "R1-2",
+     "R2-2",
+     "C1-2",
+     "U1-1",
+     "U1-3",
+     "U1-9",
+     "R3-2",
+     "C6-2",
+     "C4-2",
+     "C5-2",
+     "U4-1",
+     "U3-2",
+     "U3-5",
+     "LED3-1",
+     "LED4-1",
+     "LED5-1",
+     "LED6-1"
+    ]
+   },
+   {
+    "name": "CC1",
+    "members": [
+     "J1-A5",
+     "R1-1"
+    ]
+   },
+   {
+    "name": "CC2",
+    "members": [
+     "J1-B5",
+     "R2-1"
+    ]
+   },
+   {
+    "name": "PROG",
+    "members": [
+     "U1-2",
+     "R3-1"
+    ]
+   },
+   {
+    "name": "CHRG_N",
+    "members": [
+     "U1-7",
+     "R4-1"
+    ]
+   },
+   {
+    "name": "CHRG_LED",
+    "members": [
+     "R4-2",
+     "LED1-1"
+    ]
+   },
+   {
+    "name": "STDBY_N",
+    "members": [
+     "U1-6",
+     "R5-1"
+    ]
+   },
+   {
+    "name": "STDBY_LED",
+    "members": [
+     "R5-2",
+     "LED2-1"
+    ]
+   },
+   {
+    "name": "BAT",
+    "members": [
+     "U1-5",
+     "B1-1",
+     "U2-5",
+     "U4-8",
+     "U4-4",
+     "R6-1",
+     "C6-1"
+    ]
+   },
+   {
+    "name": "BM",
+    "members": [
+     "B1-2",
+     "U2-2",
+     "U2-6",
+     "U3-1",
+     "U3-3"
+    ]
+   },
+   {
+    "name": "OD",
+    "members": [
+     "U2-1",
+     "U3-6"
+    ]
+   },
+   {
+    "name": "OC",
+    "members": [
+     "U2-3",
+     "U3-4"
+    ]
+   },
+   {
+    "name": "DISCH",
+    "members": [
+     "U4-7",
+     "R6-2",
+     "R7-1"
+    ]
+   },
+   {
+    "name": "OSC",
+    "members": [
+     "R7-2",
+     "U4-2",
+     "U4-6",
+     "C4-1"
+    ]
+   },
+   {
+    "name": "OUT",
+    "members": [
+     "U4-3",
+     "D1-2",
+     "R9-1",
+     "R10-1",
+     "R11-1",
+     "R12-1"
+    ]
+   },
+   {
+    "name": "ND1",
+    "members": [
+     "D1-1",
+     "R8-1"
+    ]
+   },
+   {
+    "name": "CONT",
+    "members": [
+     "U4-5",
+     "R8-2",
+     "C5-1"
+    ]
+   },
+   {
+    "name": "LED3_A",
+    "members": [
+     "R9-2",
+     "LED3-2"
+    ]
+   },
+   {
+    "name": "LED4_A",
+    "members": [
+     "R10-2",
+     "LED4-2"
+    ]
+   },
+   {
+    "name": "LED5_A",
+    "members": [
+     "R11-2",
+     "LED5-2"
+    ]
+   },
+   {
+    "name": "LED6_A",
+    "members": [
+     "R12-2",
+     "LED6-2"
+    ]
+   }
+  ]
+ }
+}

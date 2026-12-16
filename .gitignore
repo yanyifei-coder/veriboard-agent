@@ -22,3 +22,6 @@ Thumbs.db
 Desktop.ini
 __pycache__/
 *.pyc
+workspace/logs/
+*.out.txt
+*.err.txt

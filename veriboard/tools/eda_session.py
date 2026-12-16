@@ -13,6 +13,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -77,8 +78,14 @@ class EdaSession:
     _probes: list[str] = field(default_factory=list)
 
     # ---- 底层执行 ----------------------------------------------------------
-    def run_cli(self, args: list[str], timeout_s: int | None = None) -> str:
-        """执行 CLI 子命令，经临时文件重定向捕获 stdout（绕开管道挂起问题）。"""
+    def run_cli(
+        self, args: list[str], timeout_s: int | None = None, settle_s: float = 45.0
+    ) -> str:
+        """执行 CLI 子命令，经临时文件重定向捕获 stdout（绕开管道挂起问题）。
+
+        lceda-pro.exe 是启动器：父进程可能先于真实 CLI 子进程退出，
+        因此父进程退出后还需轮询等待输出文件落定（settle_s 上限）。
+        """
         timeout = timeout_s or self.default_timeout_s
         with tempfile.TemporaryDirectory(prefix="veriboard-cli-") as td:
             out_path = Path(td) / "out.txt"
@@ -88,14 +95,33 @@ class EdaSession:
                     [self.exe, *args],
                     stdout=fo,
                     stderr=fe,
-                    stdin=subprocess.DEVNULL,
+                    # 不重定向 stdin（DEVNULL 会改变 launcher 行为导致无输出）
                     cwd=str(self.workdir) if self.workdir else None,
                 )
                 try:
                     proc.wait(timeout=timeout)
                 except subprocess.TimeoutExpired as exc:
                     proc.kill()
-                    raise EdaError("CLI_TIMEOUT", f"{args[0] if args else ''}: 超时 {timeout}s") from exc
+                    raise EdaError(
+                        "CLI_TIMEOUT", f"{args[0] if args else ''}: 超时 {timeout}s"
+                    ) from exc
+            # 等待输出落定：launcher 父进程秒退，真实 CLI 子进程可能 15~30s 后
+            # 才把 JSON 写入继承的 stdout 句柄 —— 轮询直到内容可解析为 JSON
+            # （快速路径）、内容稳定（纯文本输出如 --search）或超时。
+            deadline = time.monotonic() + settle_s
+            last_data = b""
+            while time.monotonic() < deadline:
+                data = out_path.read_bytes()
+                if data.strip():
+                    try:
+                        json.loads(_decode(data).strip())
+                        break  # JSON 已就绪（快速路径）
+                    except (json.JSONDecodeError, UnicodeDecodeError):
+                        pass
+                if data.strip() and data == last_data:
+                    break  # 稳定的非 JSON 输出（纯文本命令）
+                last_data = data
+                time.sleep(0.3)
             out = _decode(out_path.read_bytes())
             err = _decode(err_path.read_bytes())
         if err.strip() and not out.strip():

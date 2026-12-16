@@ -1,0 +1,16 @@
+{
+  "libraryUuid": "0819f05c4eef4c71ace90d822a990e87",
+  "note": "TC-01 候选元件目录：libName/symbolUuid 均为真实系统库条目；pins 为真实引脚表（连接只能用这些引脚）。U2/U3/B1 存在解析变体，画板时以 probe 实测为准。",
+  "components": [
+    { "designator": "U1", "role": "锂电充电管理", "libName": "TP4056_C382139", "symbolUuid": "614b4aa65162486184b619adbd3d8e53", "pins": { "1": "TEMP", "2": "PROG", "3": "GND", "4": "VCC", "5": "BAT", "6": "STDBY#", "7": "CHRG#", "8": "CE", "9": "EP" } },
+    { "designator": "U2", "role": "锂电保护 IC", "libName": "DW01A", "symbolUuid": "e20cbd4523e54979a9e87b2c375852d8", "pins": { "1": "OD", "2": "CSI", "3": "OC", "4": "NC", "5": "VDD", "6": "VSS" } },
+    { "designator": "U3", "role": "保护双 NMOS", "libName": "FS8205A", "symbolUuid": "596bbfca5879409b85afeb72c4832bc0", "pins": { "1": "S1", "2": "D1/D2", "3": "S2", "4": "G2", "5": "D1/D2", "6": "G1" } },
+    { "designator": "U4", "role": "555 定时器", "libName": "TLC555ID", "symbolUuid": "62e5731315134375834cd6f792e00c52", "pins": { "1": "GND", "2": "TRIG", "3": "OUT", "4": "RESET", "5": "CONT", "6": "THRES", "7": "DISCH", "8": "VDD" } },
+    { "designator": "J1", "role": "Type-C 母座 6P", "libName": "KH-TYPE-C-FS.L10-6P", "symbolUuid": "e5e3af61e0564e2f9bb2e6f6d4ea891e", "pins": { "1": "GND", "2": "GND", "A5": "CC1", "B5": "CC2", "A9": "VBUS", "B9": "VBUS", "A12": "GND", "B12": "GND" } },
+    { "designator": "B1", "role": "锂电池座 PH2.0-2P", "libName": "PH2.0-2P", "symbolUuid": "f14833f3db1e44db8df08d95858f5792", "pins": { "1": "1", "2": "2" } },
+    { "designator": "D1", "role": "调制二极管", "libName": "1N4148W", "symbolUuid": "4b819f5baad84ba691f95e19be9d1555", "pins": { "1": "K", "2": "A" } },
+    { "designator": "R*", "role": "电阻 0805（R 后缀选阻值）", "libName": "RC0805FR-075K11L", "symbolUuid": "0de1e6c8ca2e4651a10d4e674a363cd8", "pins": { "1": "1", "2": "2" }, "variants": { "5.11k": ["RC0805FR-075K11L", "0de1e6c8ca2e4651a10d4e674a363cd8"], "2.4k": ["RC0805FR-072K4L", "10c251da6a83466e92e3843c42fe1fbe"], "1k": ["RC0805FR-071KL", "eec94bf122e641b4b6c645e67f5cb84d"], "10k": ["RC0805FR-0710KL", "bde0031a9d3647d6bf62cf0c9d89e992"], "47k": ["RC0805FR-0747KL", "061826d8a6584262992a5673f365e6d6"], "470k": ["RC0805FR-07470KL", "3b003475a45f40efb95ed49097b37308"], "470R": ["RC0805FR-07470RL", "1408921245734e40a068f2638bc47262"] } },
+    { "designator": "C*", "role": "电容 0805（按容值选型号）", "libName": "C0805X5R106K160NT", "symbolUuid": "0d726ceef934487584b6182c7a4d60a6", "pins": { "1": "1", "2": "2" }, "variants": { "10uF": ["C0805X5R106K160NT", "0d726ceef934487584b6182c7a4d60a6"], "100nF": ["CL21B104KBCNNNC", "c87b1e9db09f46928c872bf5f58a142d"], "10nF": ["C0805X7R103J500NT", "e7190468e2724820a4416318a1b7b6eb"] } },
+    { "designator": "LED*", "role": "发光二极管 0805", "libName": "LED0805", "symbolUuid": "db6786549b0c470e82b3da969caecb94", "pins": { "1": "-", "2": "+" }, "variants": { "red": ["LED0805", "db6786549b0c470e82b3da969caecb94"], "green": ["LED0805-G", "b8564f60696d40ef8a94801e16f8cba6"] } }
+  ]
+}

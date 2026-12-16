@@ -1,13 +1,11 @@
-[project]
+﻿[project]
 name = "veriboard"
 version = "0.1.0"
-description = "可验证 AI 硬件设计 Agent —— 网表逐引脚断言闭环的端到端嘉立创EDA工作流"
+description = "鍙獙璇?AI 纭欢璁捐 Agent 鈥斺€?缃戣〃閫愬紩鑴氭柇瑷€闂幆鐨勭鍒扮鍢夌珛鍒汦DA宸ヤ綔娴?
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "Apache-2.0" }
-dependencies = [
-    "octop-harness==1.0.15",
-]
+dependencies = []
 
 [project.optional-dependencies]
 dev = [
